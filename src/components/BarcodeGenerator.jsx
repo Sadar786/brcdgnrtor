@@ -1,17 +1,24 @@
 ﻿import { useEffect, useRef, useState } from "react";
 import JsBarcode from "jsbarcode";
 import { toPng } from "html-to-image";
-import coolerBackground from "../assets/coolerBackground.jpeg";
+import coolerBackground from "../assets/coolerBackground-24-25.jpeg";
+import coolerBackground2 from "../assets/coolerBackground-18-23.jpeg";
+import coolerBackground3 from "../assets/coolerBackground-16-17.jpeg";
 import "./BarcodeGenerator.css";
 
 export default function BarcodeGenerator() {
   const [barcodeValue, setBarcodeValue] = useState("022601619");
+  const [coolerSection, setCoolerSection] = useState("24-25");
   const barcodeRef = useRef(null);
   const previewRef = useRef(null);
   const [isDownloading, setIsDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState("");
   const isValid = /^[\x20-\x7E]+$/.test(barcodeValue) && barcodeValue.trim().length > 0;
-
+  const backgrounds = {
+    "24-25": coolerBackground,
+    "17-23": coolerBackground2,
+    "16-17": coolerBackground3,
+  };
   useEffect(() => {
     if (!isValid) {
       barcodeRef.current.replaceChildren();
@@ -63,14 +70,25 @@ export default function BarcodeGenerator() {
     <div className="barcode-generator">
     
 
-      <div ref={previewRef} className="label-preview" role="img" aria-label={isValid ? `Cooler with Pepsi label barcode ${barcodeValue}` : "Cooler with a blank barcode label"}>
-        <img src={coolerBackground} alt="" className="label-background" />
+      <div ref={previewRef} className={`label-preview section-${coolerSection}`} role="img" aria-label={isValid ? `Cooler with Pepsi label barcode ${barcodeValue}` : "Cooler with a blank barcode label"}>
+        <img src={backgrounds[coolerSection]} alt="" className="label-background" />
         <div className="dynamic-barcode-area" aria-hidden="true">
           <svg ref={barcodeRef} className="barcode-svg" />
           <div className="barcode-number">{isValid ? barcodeValue : ""}</div>
         </div>
       </div>
         <div className="input-section">
+        <label htmlFor="cooler-section">Cooler Section</label>
+        <select
+          id="cooler-section"
+          disabled={isDownloading}
+          value={coolerSection}
+          onChange={(event) => setCoolerSection(event.target.value)}
+        >
+          <option value="16-17">16–17</option>
+          <option value="17-23">17–23</option>
+          <option value="24-25">24–25</option>
+        </select>
         <label htmlFor="barcode-number">Barcode Number</label>
         <input
           id="barcode-number"
