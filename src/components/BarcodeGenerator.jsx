@@ -73,7 +73,7 @@ export default function BarcodeGenerator() {
       <div ref={previewRef} className={`label-preview section-${coolerSection}`} role="img" aria-label={isValid ? `Cooler with Pepsi label barcode ${barcodeValue}` : "Cooler with a blank barcode label"}>
         <img src={backgrounds[coolerSection]} alt="" className="label-background" />
         <div className="dynamic-barcode-area" aria-hidden="true">
-          <svg ref={barcodeRef} className="barcode-svg" />
+          <svg ref={barcodeRef}  className={coolerSection === 16-17 ? ("only-16-17" ||  "barcode-svg"): "barcode-svg"  } />
           <div className="barcode-number">{isValid ? barcodeValue : ""}</div>
         </div>
       </div>

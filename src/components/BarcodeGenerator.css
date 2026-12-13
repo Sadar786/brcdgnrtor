@@ -87,12 +87,12 @@
 .dynamic-barcode-area {
   position: absolute;
   left: 19.8%;
-  top: 43.05%;
+  top: 43.09%;
   width: 55.2%;
   height: 5.05%;
   box-sizing: border-box;
   padding: 0.5% 1% 0;
-  transform: skewY(-2.8deg);
+  transform: skewY(-2.9deg);
   transform-origin: top left;
   background: linear-gradient(90deg, #b4a3a2, #b3a4a3 25%, #ab9d99 50%, #ada49e 75%, #a3a199);
   display: flex;
@@ -102,40 +102,67 @@
 
 .section-17-23 .dynamic-barcode-area {
   left: 24.2%;
-  top: 57.0%;
+  top: 56.5%;
   width: 38.4%;
-  height: 5.15%;
+  height: 5.6%;
   padding: 0.15% 0.5% 0;
-  transform: none;
-  background: linear-gradient(90deg, #b4aca9, #b1aaa7 35%, #aaa4a2 70%, #a6a0a0);
+  transform: skewY(-1.5deg);
+  background: linear-gradient(
+    180deg,
+    #bcb9b7 5%,
+    #b7b4b3 20%,
+    #b8b4b3 45%,
+    #bcb7b5 65%,
+    #b9b3b1 84%,
+    #afa8a6 100%
+  );
 }
 
 .section-17-23 .barcode-svg {
-  height: 58%;
+  height: 62%;
+  opacity: 0.72;
 }
 
 .section-17-23 .barcode-number {
   margin-top: 1px;
-  font-size: 2.3cqw;
+  font-size: 2.5cqw;
+  color: #45484d;
   line-height: 1;
 }
 
 .section-16-17 .dynamic-barcode-area {
-  left: 39.5%;
-  top: 44.3%;
+  opacity: 85%;
+  left: 40.9%;
+  top: 44.7%;
   width: 31.5%;
   height: 14.2%;
   padding: 0.4% 0.8% 0;
-  transform: none;
-  background: #d9d0c2;
+  transform: skewY(0.9deg);
+    background: linear-gradient(
+    100deg,
+    #c9c9c9 0%,
+    #cac8c1 20%,
+    #b8b4b3 45%,
+    #bcb7b5 65%,
+    #b9b3b1 84%,
+    #afa8a6 100%
+  );
+  
 }
 
+.only-16-17 {
+  opacity: 70%;
+}
+
+.dynamic-barcode-area{
+  opacity: 95%;
+}
 .barcode-svg {
   width: 100%;
   height: 62%;
   flex-shrink: 0;
   display: block;
-}
+ }
 
 .barcode-number {
   margin-top: 2px;
