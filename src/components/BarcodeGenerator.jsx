@@ -3,7 +3,7 @@ import JsBarcode from "jsbarcode";
 import { toPng } from "html-to-image";
 import coolerBackground from "../assets/coolerBackground-24-25.jpeg";
 import coolerBackground2 from "../assets/coolerBackground-18-23.jpeg";
-import coolerBackground3 from "../assets/coolerBackground-16-17.jpeg";
+import coolerBackground3 from "../assets/coolerBackground-16-17.jpg";
 import "./BarcodeGenerator.css";
 
 export default function BarcodeGenerator() {
@@ -31,11 +31,11 @@ export default function BarcodeGenerator() {
       margin: 0,
       width: 3,
       height: 80,
-      lineColor: "#21252f",
+      lineColor: coolerSection === "16-17" ? "#201c16" : "#21252f",
       background: "transparent",
     });
     barcodeRef.current.setAttribute("preserveAspectRatio", "none");
-  }, [barcodeValue, isValid]);
+  }, [barcodeValue, coolerSection, isValid]);
 
   async function downloadBarcode() {
     if (!isValid || isDownloading) return;
@@ -47,12 +47,18 @@ export default function BarcodeGenerator() {
       const photo = preview.querySelector("img");
       await photo.decode();
       await document.fonts.ready;
-      const dataUrl = await toPng(preview, {
-        canvasWidth: photo.naturalWidth,
-        canvasHeight: photo.naturalHeight,
-        pixelRatio: 1,
-        skipFonts: true,
-      });
+      let dataUrl;
+      preview.classList.add("is-exporting");
+      try {
+        dataUrl = await toPng(preview, {
+          canvasWidth: photo.naturalWidth,
+          canvasHeight: photo.naturalHeight,
+          pixelRatio: 1,
+          skipFonts: true,
+        });
+      } finally {
+        preview.classList.remove("is-exporting");
+      }
       const link = document.createElement("a");
       link.download = `cooler-barcode-${barcodeValue.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 80)}.png`;
       link.href = dataUrl;
@@ -73,7 +79,10 @@ export default function BarcodeGenerator() {
       <div ref={previewRef} className={`label-preview section-${coolerSection}`} role="img" aria-label={isValid ? `Cooler with Pepsi label barcode ${barcodeValue}` : "Cooler with a blank barcode label"}>
         <img src={backgrounds[coolerSection]} alt="" className="label-background" />
         <div className="dynamic-barcode-area" aria-hidden="true">
-          <svg ref={barcodeRef}  className={coolerSection === 16-17 ? ("only-16-17" ||  "barcode-svg"): "barcode-svg"  } />
+          <svg
+            ref={barcodeRef}
+            className={coolerSection === "16-17" ? "barcode-svg only-16-17" : "barcode-svg"}
+          />
           <div className="barcode-number">{isValid ? barcodeValue : ""}</div>
         </div>
       </div>
