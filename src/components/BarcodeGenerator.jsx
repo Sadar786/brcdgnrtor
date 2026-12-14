@@ -16,7 +16,7 @@ export default function BarcodeGenerator() {
   const isValid = /^[\x20-\x7E]+$/.test(barcodeValue) && barcodeValue.trim().length > 0;
   const backgrounds = {
     "24-25": coolerBackground,
-    "17-23": coolerBackground2,
+    "18-23": coolerBackground2,
     "16-17": coolerBackground3,
   };
   useEffect(() => {
