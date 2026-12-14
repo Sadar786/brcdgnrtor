@@ -16,7 +16,7 @@ export default function BarcodeGenerator() {
   const isValid = /^[\x20-\x7E]+$/.test(barcodeValue) && barcodeValue.trim().length > 0;
   const backgrounds = {
     "24-25": coolerBackground,
-    "18-23": coolerBackground2,
+    "17-23": coolerBackground2,
     "16-17": coolerBackground3,
   };
   useEffect(() => {
@@ -95,7 +95,7 @@ export default function BarcodeGenerator() {
           onChange={(event) => setCoolerSection(event.target.value)}
         >
           <option value="16-17">16–17</option>
-          <option value="17-23">17–23</option>
+          <option value="17-23">18–23</option>
           <option value="24-25">24–25</option>
         </select>
         <label htmlFor="barcode-number">Barcode Number</label>
